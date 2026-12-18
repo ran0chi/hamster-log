@@ -8,20 +8,65 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="app-shell">
+  <section class="auth-screen" id="authScreen" hidden>
+    <div class="auth-card">
+      <div class="auth-brand"><span class="brand-mark">🐹</span><div><strong>HAMSTER LOG</strong><small>Hamster weight & care</small></div></div>
+      <p class="eyebrow">FAMILY ACCOUNT</p>
+      <h1 id="authTitle">ログイン</h1>
+      <p class="auth-description" id="authDescription">登録済みのメールアドレスでログインしてください。</p>
+
+      <form id="loginForm" class="auth-form">
+        <label for="loginEmail">メールアドレス</label>
+        <input id="loginEmail" type="email" autocomplete="email" required>
+        <label for="loginPassword">パスワード</label>
+        <input id="loginPassword" type="password" autocomplete="current-password" required>
+        <button class="primary-button auth-submit" type="submit">ログイン</button>
+      </form>
+
+      <form id="signupForm" class="auth-form" hidden>
+        <label for="signupEmail">メールアドレス</label>
+        <input id="signupEmail" type="email" autocomplete="email" required>
+        <label for="signupPassword">パスワード（8文字以上）</label>
+        <input id="signupPassword" type="password" autocomplete="new-password" minlength="8" required>
+        <button class="primary-button auth-submit" type="submit">アカウントを作成</button>
+      </form>
+
+      <p class="auth-switch" id="authSwitchText">アカウントをお持ちでない場合</p>
+      <button class="text-button auth-switch-button" id="authSwitchButton" type="button">新規登録はこちら</button>
+      <p class="auth-footnote" id="authFootnote">招待を受けた方は、招待メールのリンクからアクセスしてください。</p>
+    </div>
+  </section>
+
+  <section class="setup-screen" id="setupScreen" hidden>
+    <div class="auth-card">
+      <div class="auth-brand"><span class="brand-mark">🐹</span><div><strong>HAMSTER LOG</strong><small>Hamster weight & care</small></div></div>
+      <p class="eyebrow">HOUSEHOLD SETUP</p>
+      <h1>飼育グループを作成</h1>
+      <p class="auth-description">まだ参加している飼育グループがありません。最初の管理者としてグループを作成できます。家族から招待されている場合は、招待メールのリンクからアクセスしてください。</p>
+      <form id="createHouseholdForm" class="auth-form">
+        <label for="householdName">グループ名</label>
+        <input id="householdName" type="text" maxlength="80" placeholder="例：我が家のハムスター" required>
+        <button class="primary-button auth-submit" type="submit">グループを作成</button>
+      </form>
+      <button class="text-button auth-switch-button" id="setupLogoutButton" type="button">ログアウト</button>
+    </div>
+  </section>
+
+  <div class="app-shell" id="appShell" hidden>
     <header class="topbar">
       <a class="brand" href="#" aria-label="HAMSTER LOG ホーム">
         <span class="brand-mark">🐹</span>
         <span><strong>HAMSTER LOG</strong><small>Hamster weight & care</small></span>
       </a>
-      <button class="profile-button" id="profileButton" aria-label="プロフィール">👤</button>
+      <button class="profile-button" id="profileButton" aria-label="ログアウト" title="ログアウト">↪</button>
     </header>
 
     <main>
       <section class="welcome">
         <p class="eyebrow">FAMILY DASHBOARD</p>
         <h1>おかえりなさい</h1>
-        <p class="muted">今日もハムスターたちの様子を記録しましょう。</p>
+        <p class="muted" id="welcomeMessage">今日もハムスターたちの様子を記録しましょう。</p>
+        <p class="household-label" id="householdLabel"></p>
       </section>
 
       <section class="summary-grid" aria-label="飼育状況">
@@ -76,6 +121,7 @@
       <button class="nav-item" data-page="profile"><span>👤</span>プロフィール</button>
     </nav>
   </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js"></script>
