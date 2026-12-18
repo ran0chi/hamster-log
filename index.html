@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3ec">
+  <title>HAMSTER LOG</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="HAMSTER LOG ホーム">
+        <span class="brand-mark">🐹</span>
+        <span><strong>HAMSTER LOG</strong><small>Hamster weight & care</small></span>
+      </a>
+      <button class="profile-button" id="profileButton" aria-label="プロフィール">👤</button>
+    </header>
+
+    <main>
+      <section class="welcome">
+        <p class="eyebrow">FAMILY DASHBOARD</p>
+        <h1>おかえりなさい</h1>
+        <p class="muted">今日もハムスターたちの様子を記録しましょう。</p>
+      </section>
+
+      <section class="summary-grid" aria-label="飼育状況">
+        <article class="summary-card">
+          <span class="summary-icon">🐾</span>
+          <span class="summary-label">登録個体数</span>
+          <strong id="hamsterCount">0匹</strong>
+        </article>
+        <article class="summary-card">
+          <span class="summary-icon">⚖️</span>
+          <span class="summary-label">本日の測定</span>
+          <strong id="todayProgress">0 / 0匹</strong>
+        </article>
+      </section>
+
+      <section class="primary-action">
+        <div>
+          <p class="eyebrow">WEIGHT RECORD</p>
+          <h2>体重を記録する</h2>
+          <p>個別入力・一括入力から選べます。</p>
+        </div>
+        <button class="primary-button" id="weightButton">測定を開始 <span>→</span></button>
+      </section>
+
+      <section class="section-heading">
+        <div>
+          <p class="eyebrow">HAMSTERS</p>
+          <h2>個体別ダッシュボード</h2>
+        </div>
+        <button class="text-button" id="allHamstersButton">個体一覧 →</button>
+      </section>
+
+      <section id="hamsterList" class="hamster-list">
+        <div class="empty-state">
+          <span>🐹</span>
+          <strong>まだ個体が登録されていません</strong>
+          <p>「個体プロフィール」からハムスターを登録できます。</p>
+        </div>
+      </section>
+
+      <section class="quick-links">
+        <button class="quick-link" id="historyButton"><span>🗓️</span><strong>記録履歴</strong><small>過去の体重を確認</small></button>
+        <button class="quick-link" id="familyButton"><span>👨‍👩‍👧</span><strong>家族管理</strong><small>メンバー・招待</small></button>
+        <button class="quick-link" id="profileLinkButton"><span>🐹</span><strong>個体プロフィール</strong><small>個体情報を管理</small></button>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="メインメニュー">
+      <button class="nav-item active" data-page="home"><span>⌂</span>ホーム</button>
+      <button class="nav-item" data-page="weight"><span>⚖</span>体重測定</button>
+      <button class="nav-item" data-page="hamsters"><span>🐾</span>個体一覧</button>
+      <button class="nav-item" data-page="profile"><span>👤</span>プロフィール</button>
+    </nav>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
