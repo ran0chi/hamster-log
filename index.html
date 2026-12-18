@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f3ec">
+  <meta name="theme-color" content="#f7f5f0">
   <title>HAMSTER LOG</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -14,38 +14,29 @@
       <p class="eyebrow">FAMILY ACCOUNT</p>
       <h1 id="authTitle">ログイン</h1>
       <p class="auth-description" id="authDescription">登録済みのメールアドレスでログインしてください。</p>
-
       <form id="loginForm" class="auth-form">
-        <label for="loginEmail">メールアドレス</label>
-        <input id="loginEmail" type="email" autocomplete="email" required>
-        <label for="loginPassword">パスワード</label>
-        <input id="loginPassword" type="password" autocomplete="current-password" required>
+        <label for="loginEmail">メールアドレス</label><input id="loginEmail" type="email" autocomplete="email" required>
+        <label for="loginPassword">パスワード</label><input id="loginPassword" type="password" autocomplete="current-password" required>
         <button class="primary-button auth-submit" type="submit">ログイン</button>
       </form>
-
       <form id="signupForm" class="auth-form" hidden>
-        <label for="signupEmail">メールアドレス</label>
-        <input id="signupEmail" type="email" autocomplete="email" required>
-        <label for="signupPassword">パスワード（8文字以上）</label>
-        <input id="signupPassword" type="password" autocomplete="new-password" minlength="8" required>
+        <label for="signupEmail">メールアドレス</label><input id="signupEmail" type="email" autocomplete="email" required>
+        <label for="signupPassword">パスワード（8文字以上）</label><input id="signupPassword" type="password" autocomplete="new-password" minlength="8" required>
         <button class="primary-button auth-submit" type="submit">アカウントを作成</button>
       </form>
-
       <p class="auth-switch" id="authSwitchText">アカウントをお持ちでない場合</p>
       <button class="text-button auth-switch-button" id="authSwitchButton" type="button">新規登録はこちら</button>
-      <p class="auth-footnote" id="authFootnote">招待を受けた方は、招待メールのリンクからアクセスしてください。</p>
+      <p class="auth-footnote">招待を受けた方は、招待メールのリンクからアクセスしてください。</p>
     </div>
   </section>
 
   <section class="setup-screen" id="setupScreen" hidden>
     <div class="auth-card">
       <div class="auth-brand"><span class="brand-mark">🐹</span><div><strong>HAMSTER LOG</strong><small>Hamster weight & care</small></div></div>
-      <p class="eyebrow">HOUSEHOLD SETUP</p>
-      <h1>飼育グループを作成</h1>
-      <p class="auth-description">まだ参加している飼育グループがありません。最初の管理者としてグループを作成できます。家族から招待されている場合は、招待メールのリンクからアクセスしてください。</p>
+      <p class="eyebrow">HOUSEHOLD SETUP</p><h1>飼育グループを作成</h1>
+      <p class="auth-description">参加している飼育グループがありません。最初の管理者としてグループを作成できます。招待を受けている場合は招待メールからアクセスしてください。</p>
       <form id="createHouseholdForm" class="auth-form">
-        <label for="householdName">グループ名</label>
-        <input id="householdName" type="text" maxlength="80" placeholder="例：我が家のハムスター" required>
+        <label for="householdName">グループ名</label><input id="householdName" type="text" maxlength="80" placeholder="例：我が家のハムスター" required>
         <button class="primary-button auth-submit" type="submit">グループを作成</button>
       </form>
       <button class="text-button auth-switch-button" id="setupLogoutButton" type="button">ログアウト</button>
@@ -54,76 +45,141 @@
 
   <div class="app-shell" id="appShell" hidden>
     <header class="topbar">
-      <a class="brand" href="#" aria-label="HAMSTER LOG ホーム">
-        <span class="brand-mark">🐹</span>
-        <span><strong>HAMSTER LOG</strong><small>Hamster weight & care</small></span>
-      </a>
-      <button class="profile-button" id="profileButton" aria-label="ログアウト" title="ログアウト">↪</button>
+      <a class="brand" href="#" id="brandHome"><span class="brand-mark">🐹</span><span><strong>HAMSTER LOG</strong><small>Hamster weight & care</small></span></a>
+      <button class="profile-button" id="profileButton" aria-label="プロフィール">👤</button>
     </header>
-
-    <main>
-      <section class="welcome">
-        <p class="eyebrow">FAMILY DASHBOARD</p>
-        <h1>おかえりなさい</h1>
-        <p class="muted" id="welcomeMessage">今日もハムスターたちの様子を記録しましょう。</p>
-        <p class="household-label" id="householdLabel"></p>
+    <main id="mainContent">
+      <section class="page active" id="page-home">
+        <section class="welcome"><p class="eyebrow">FAMILY DASHBOARD</p><h1>おかえりなさい</h1><p class="muted">今日もハムスターたちの様子を記録しましょう。</p><p class="household-label" id="householdLabel"></p></section>
+        <section class="summary-grid">
+          <article class="summary-card"><span class="summary-icon">🐾</span><span class="summary-label">登録個体数</span><strong id="hamsterCount">0匹</strong></article>
+          <article class="summary-card"><span class="summary-icon">⚖️</span><span class="summary-label">本日の測定</span><strong id="todayProgress">0 / 0匹</strong></article>
+        </section>
+        <section class="primary-action"><div><p class="eyebrow">WEIGHT RECORD</p><h2>体重を記録する</h2><p>個別入力・一括入力から選べます。</p></div><button class="primary-button" data-page="weight">測定を開始 →</button></section>
+        <section class="section-heading"><div><p class="eyebrow">HAMSTERS</p><h2>個体別ダッシュボード</h2></div><button class="text-button" data-page="hamsters">個体一覧 →</button></section>
+        <section id="homeHamsterList" class="hamster-list"></section>
+        <section class="quick-links">
+          <button class="quick-link" data-page="history"><span>🗓️</span><strong>記録履歴</strong><small>過去の体重を確認</small></button>
+          <button class="quick-link" data-page="family"><span>👨‍👩‍👧</span><strong>家族管理</strong><small>メンバー・招待</small></button>
+          <button class="quick-link" data-page="hamsters"><span>🐹</span><strong>個体プロフィール</strong><small>個体情報を管理</small></button>
+        </section>
       </section>
 
-      <section class="summary-grid" aria-label="飼育状況">
-        <article class="summary-card">
-          <span class="summary-icon">🐾</span>
-          <span class="summary-label">登録個体数</span>
-          <strong id="hamsterCount">0匹</strong>
-        </article>
-        <article class="summary-card">
-          <span class="summary-icon">⚖️</span>
-          <span class="summary-label">本日の測定</span>
-          <strong id="todayProgress">0 / 0匹</strong>
-        </article>
+      <section class="page" id="page-hamsters">
+        <div class="page-heading"><div><p class="eyebrow">HAMSTERS</p><h1>個体プロフィール</h1></div><button class="primary-button" id="addHamsterButton">＋ 個体を登録</button></div>
+        <div id="hamsterList" class="hamster-list"></div>
       </section>
 
-      <section class="primary-action">
-        <div>
-          <p class="eyebrow">WEIGHT RECORD</p>
-          <h2>体重を記録する</h2>
-          <p>個別入力・一括入力から選べます。</p>
+      <section class="page" id="page-weight">
+        <div class="page-heading"><div><p class="eyebrow">WEIGHT RECORD</p><h1>体重測定</h1></div></div>
+        <div class="tabs"><button class="tab active" data-weight-mode="single">個別入力</button><button class="tab" data-weight-mode="bulk">一括入力</button></div>
+        <form id="singleWeightForm" class="panel form-grid">
+          <label>測定する個体<select id="singleHamster" required></select></label>
+          <label>測定日時<input id="singleMeasuredAt" type="datetime-local" required></label>
+          <label>体重（g）<input id="singleWeight" type="number" min="0.01" max="1000" step="0.01" placeholder="例：125.50" required></label>
+          <label>メモ<textarea id="singleNote" rows="2" maxlength="1000" placeholder="食欲・体調など"></textarea></label>
+          <button class="primary-button full" type="submit">体重を保存</button>
+        </form>
+        <form id="bulkWeightForm" class="panel" hidden>
+          <label>測定日時<input id="bulkMeasuredAt" type="datetime-local" required></label>
+          <p class="muted small">入力した個体だけ登録します。空欄の個体は記録されません。</p>
+          <div id="bulkWeightRows" class="bulk-rows"></div>
+          <label>共通メモ<textarea id="bulkNote" rows="2" maxlength="1000" placeholder="全個体共通のメモ（任意）"></textarea></label>
+          <button class="primary-button full" type="submit">入力した個体を保存</button>
+        </form>
+      </section>
+
+      <section class="page" id="page-history">
+        <div class="page-heading"><div><p class="eyebrow">HISTORY</p><h1>記録履歴</h1></div></div>
+        <div class="panel filters">
+          <label>個体<select id="historyHamster"><option value="">すべて</option></select></label>
+          <label>開始日<input id="historyFrom" type="date"></label>
+          <label>終了日<input id="historyTo" type="date"></label>
+          <button class="secondary-button" id="historySearchButton">検索</button>
         </div>
-        <button class="primary-button" id="weightButton">測定を開始 <span>→</span></button>
+        <div id="historyList" class="record-list"></div>
       </section>
 
-      <section class="section-heading">
-        <div>
-          <p class="eyebrow">HAMSTERS</p>
-          <h2>個体別ダッシュボード</h2>
-        </div>
-        <button class="text-button" id="allHamstersButton">個体一覧 →</button>
-      </section>
-
-      <section id="hamsterList" class="hamster-list">
-        <div class="empty-state">
-          <span>🐹</span>
-          <strong>まだ個体が登録されていません</strong>
-          <p>「個体プロフィール」からハムスターを登録できます。</p>
+      <section class="page" id="page-graphs">
+        <div class="page-heading"><div><p class="eyebrow">WEIGHT TREND</p><h1>体重推移グラフ</h1></div></div>
+        <div class="panel form-grid">
+          <label>個体<select id="graphHamster"></select></label>
+          <div class="tabs range-tabs"><button class="tab active" data-range="7">7日</button><button class="tab" data-range="30">30日</button><button class="tab" data-range="90">90日</button><button class="tab" data-range="all">全期間</button></div>
+          <div class="chart-wrap"><canvas id="weightChart"></canvas></div>
+          <p class="muted small" id="graphSummary">測定データがありません。</p>
         </div>
       </section>
 
-      <section class="quick-links">
-        <button class="quick-link" id="historyButton"><span>🗓️</span><strong>記録履歴</strong><small>過去の体重を確認</small></button>
-        <button class="quick-link" id="familyButton"><span>👨‍👩‍👧</span><strong>家族管理</strong><small>メンバー・招待</small></button>
-        <button class="quick-link" id="profileLinkButton"><span>🐹</span><strong>個体プロフィール</strong><small>個体情報を管理</small></button>
+      <section class="page" id="page-family">
+        <div class="page-heading"><div><p class="eyebrow">FAMILY</p><h1>家族管理</h1></div></div>
+        <div id="familyAdminPanel" class="panel">
+          <h2>メンバーを招待</h2>
+          <form id="inviteForm" class="inline-form"><input id="inviteEmail" type="email" placeholder="招待するメールアドレス" required><button class="primary-button" type="submit">招待</button></form>
+          <p class="muted small">招待メールのリンクから参加してもらいます。</p>
+        </div>
+        <div class="section-heading"><h2>メンバー一覧</h2></div>
+        <div id="memberList" class="record-list"></div>
+        <div class="section-heading"><h2>招待状況</h2></div>
+        <div id="invitationList" class="record-list"></div>
+      </section>
+
+      <section class="page" id="page-profile">
+        <div class="page-heading"><div><p class="eyebrow">ACCOUNT</p><h1>プロフィール</h1></div></div>
+        <div class="panel">
+          <p class="muted small">ログイン中のアカウント</p><strong id="profileEmail"></strong>
+          <p class="muted small" id="profileRole"></p>
+          <button class="secondary-button full" id="logoutButton">ログアウト</button>
+        </div>
       </section>
     </main>
-
     <nav class="bottom-nav" aria-label="メインメニュー">
       <button class="nav-item active" data-page="home"><span>⌂</span>ホーム</button>
       <button class="nav-item" data-page="weight"><span>⚖</span>体重測定</button>
       <button class="nav-item" data-page="hamsters"><span>🐾</span>個体一覧</button>
+      <button class="nav-item" data-page="graphs"><span>📈</span>グラフ</button>
       <button class="nav-item" data-page="profile"><span>👤</span>プロフィール</button>
     </nav>
   </div>
 
+  <dialog id="hamsterDialog" class="app-dialog">
+    <form id="hamsterForm" method="dialog" class="dialog-card">
+      <div class="dialog-heading"><h2 id="hamsterDialogTitle">個体を登録</h2><button type="button" class="icon-button" data-close-dialog="hamsterDialog">×</button></div>
+      <input type="hidden" id="editHamsterId">
+      <label>名前<input id="hamsterName" maxlength="60" required></label>
+      <label>性別<select id="hamsterSex"><option value="unknown">未設定</option><option value="male">オス</option><option value="female">メス</option></select></label>
+      <label>誕生日<input id="hamsterBirthDate" type="date"></label>
+      <label>飼育状態<select id="hamsterStatus"><option value="active">飼育中</option><option value="archived">アーカイブ</option></select></label>
+      <label>写真<input id="hamsterPhoto" type="file" accept="image/*"></label>
+      <div id="currentPhotoWrap" class="photo-preview" hidden></div>
+      <button class="primary-button full" type="submit">保存</button>
+      <button class="danger-button full" type="button" id="deleteHamsterButton" hidden>この個体を削除</button>
+    </form>
+  </dialog>
+
+  <dialog id="recordDialog" class="app-dialog">
+    <form id="recordEditForm" method="dialog" class="dialog-card">
+      <div class="dialog-heading"><h2>体重記録を編集</h2><button type="button" class="icon-button" data-close-dialog="recordDialog">×</button></div>
+      <input type="hidden" id="editRecordId">
+      <label>測定日時<input id="editMeasuredAt" type="datetime-local" required></label>
+      <label>体重（g）<input id="editWeight" type="number" min="0.01" max="1000" step="0.01" required></label>
+      <label>メモ<textarea id="editNote" rows="3" maxlength="1000"></textarea></label>
+      <button class="primary-button full" type="submit">変更を保存</button>
+      <button class="danger-button full" type="button" id="deleteRecordButton" hidden>この記録を削除</button>
+    </form>
+  </dialog>
+
+  <dialog id="detailDialog" class="app-dialog">
+    <div class="dialog-card">
+      <div class="dialog-heading"><h2 id="detailTitle">個体詳細</h2><button type="button" class="icon-button" data-close-dialog="detailDialog">×</button></div>
+      <div id="detailBody"></div>
+      <button class="primary-button full" id="detailEditButton">プロフィールを編集</button>
+      <button class="secondary-button full" id="detailGraphButton">体重グラフを見る</button>
+    </div>
+  </dialog>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
