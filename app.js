@@ -46,7 +46,7 @@ document.querySelectorAll(".nav-item").forEach((button) => {
 (async function initializeInvitation() {
   // Supabase接続情報
   const SUPABASE_URL = "https://pavwpvatpohliecazghl.supabase.co";
-  const SUPABASE_ANON_KEY = "ここにSupabaseのPublishable keyまたはanon public key";
+  const SUPABASE_ANON_KEY = "sb_publishable_3G90ShbEYtRl-_VAwT41Mw_0rWANxlC";
 
   const params = new URLSearchParams(window.location.search);
   const invitationId = params.get("invite_id");
